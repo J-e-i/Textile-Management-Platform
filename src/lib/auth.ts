@@ -159,7 +159,7 @@ export const getCurrentUser = async (): Promise<AuthUser | null> => {
       .single()
 
     const timeoutPromise = new Promise((_, reject) => 
-      setTimeout(() => reject(new Error('Profile query timeout')), 5000)
+      setTimeout(() => reject(new Error('Profile query timeout')), 15000)
     )
 
     const { data: profile, error } = await Promise.race([
@@ -212,7 +212,7 @@ export const onAuthStateChange = (callback: (user: AuthUser | null) => void) => 
           .single()
 
         const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Profile query timeout')), 5000)
+          setTimeout(() => reject(new Error('Profile query timeout')), 15000)
         )
 
         const { data: profile } = await Promise.race([

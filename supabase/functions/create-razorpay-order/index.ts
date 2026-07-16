@@ -26,6 +26,13 @@ serve(async (req) => {
     const rzpKeyId = Deno.env.get('RAZORPAY_KEY_ID')
     const rzpKeySecret = Deno.env.get('RAZORPAY_KEY_SECRET')
 
+    if (!rzpKeyId || !rzpKeySecret) {
+      return new Response(JSON.stringify({ success: false, error: `Missing Razorpay secrets in Edge Function. ID present: ${!!rzpKeyId}, Secret present: ${!!rzpKeySecret}` }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     // Get Auth User from JWT
     const authHeader = req.headers.get('Authorization');
     if (!authHeader) {
